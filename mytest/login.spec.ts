@@ -1,0 +1,25 @@
+import {test, expect, Browser, Page, Locator} from '@playwright/test'
+import { chromium } from '@playwright/test'
+
+test('login test', async() => {
+    const browser:Browser = await chromium.launch({headless: false, channel: 'chrome'});
+    const page:Page = await browser.newPage();
+    await page.goto("https://naveenautomationlabs.com/opencart/index.php?route=account/login");
+    const emailId:Locator = await page.getByLabel('E-Mail Address');
+    const password:Locator = await page.getByLabel('Password');
+    const loginButton:Locator = await page.locator("[value = 'Login']");
+
+    await emailId.fill("dkrtest@opencart.com");
+    await password.fill("playwright@123");
+    await loginButton.click();
+
+    const title = await page.title();
+    console.log("home page title:",title)
+
+    await page.screenshot({path: 'homepage.png'})
+
+    expect(title).toEqual('My Account');
+
+    browser.close();
+
+})
